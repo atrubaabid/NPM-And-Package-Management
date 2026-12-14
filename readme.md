@@ -408,3 +408,81 @@ npm run build
 # 11. What is NPX?
 
 NPX is a tool that comes with NPM. It allows us to execute Node.js packages without manually installing them globally.
+
+### How does NPX work?
+
+Suppose you want to use a package but don't want to install it globally.<br>
+
+You can use NPX to execute it directly.<br>
+
+NPX checks whether the package is available locally. If it isn't, it can fetch the package from NPM and execute it without requiring a global installation.
+
+# 12. Semantic Versioning and package versions
+
+### Semantic Versioning
+
+**Semantic Versioning (SemVer)** is a standard system that represents package versions using numbers. <br>
+
+**Example:**
+
+```
+"express": "4.18.2"
+```
+
+**This version has three parts:** <br>
+
+**4 . 18 . 2**
+
+| Version | Type      | Purpose          |
+| ------- | --------- | ---------------- |
+| **4**   | **Major** | Breaking changes |
+| **18**  | **Minor** | New features     |
+| **2**   | **Patch** | Bug fixes        |
+
+#### Major, Minor and Patch
+
+**Major Version (4)** -> When changes are made to a package that are not compatible with older code, meaning the existing code may break.<br>
+**Example**: **4**.18.2 → **5**.0.0
+
+**Minor Version (18)** -> When new features are added to a package, but the existing code continues to work normally.<br>
+**Example**: 4.**18**.2 → 4.**19**.0
+
+**Patch Version (2)** -> When bugs are fixed in a package without adding any new features.<br>
+**Example**: 4.18.**2** → 4.18.**3**
+
+### Package Versions
+
+A package version refers to a specific release or update of a package.
+**For example:**
+
+```
+npm install express@4.18.2
+```
+
+This command will install the specific version 4.18.2 of Express.<br>
+And if you write:
+
+```
+npm install express
+```
+
+Then, NPM will normally install the latest compatible published version of Express.
+
+**What does ^ and ~ mean?**
+You may have seen versions like these in `package.json`:
+
+```json
+{
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "~8.0.0"
+  }
+}
+```
+
+These symbols are used to control package version updates.
+
+- `^` → Allows Minor and Patch updates.
+- `~` → Allows only Patch updates.
+- No symbol → Installs the exact version.
+  These version ranges tell NPM which versions are acceptable during future installations or updates. The already installed package does not update automatically.
