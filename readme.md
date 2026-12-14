@@ -121,6 +121,7 @@ npm install express
 When you install Express, NPM automatically creates a file named: `package-lock.json`
 
 **package.json contains:**
+
 ```json
 {
   "dependencies": {
@@ -128,7 +129,9 @@ When you install Express, NPM automatically creates a file named: `package-lock.
   }
 }
 ```
+
 But your **package-lock.json** can store the exact installed version, for example:
+
 ```json
 {
   "node_modules/express": {
@@ -137,11 +140,123 @@ But your **package-lock.json** can store the exact installed version, for exampl
 }
 ```
 
-
 **Why do we need package-lock.json?**
 We need package-lock.json to save the exact versions of installed packages so that the same package versions can be installed again in the future. if we share our project with our friend.
 
- - We need package-lock.json to maintain a record of exact package versions and make project installations consistent.
-
+- We need package-lock.json to maintain a record of exact package versions and make project installations consistent.
 
 # 5. What is node_modules?
+
+node_modules is a folder in our Node.js project where all the installed packages (libraries) are stored.<br>
+
+when we run this command:
+
+```
+npm install express
+```
+
+NPM will:
+
+1. Download the Express package.
+2. Store Express and its required packages inside the **node_modules** folder.
+3. Create or update **package.json** and **package-lock.json.**
+
+**Difference between all three files**
+| Name | Purpose |
+| --- | --- |
+| `package.json` | Stores project information and required packages. |
+| `package-lock.json` | Stores exact package versions and dependency details. |
+| `node_modules` | Stores the actual installed packages. |
+
+# 6. Install, uninstall and update packages
+
+### 1. Install Packages
+
+Install means adding a package (library) to our Node.js project so we can use its features.
+
+```
+npm install express
+```
+
+When you run this command, NPM:
+
+1. Downloads the Express package.
+2. Stores it inside the node_modules folder.
+3. Adds Express to the dependencies in package.json.
+4. Updates package-lock.json.
+
+**Remember**: `npm install` is used to install packages in our project.
+
+### 2. Uninstall Packages
+
+Uninstall means removing a package from our Node.js project when we don't need it anymore.
+
+```
+npm uninstall express
+```
+
+When you run this command, NPM:
+
+1. Removes Express from the node_modules folder.
+2. Removes Express from package.json.
+3. Updates package-lock.json.
+
+**Remember**: `npm uninstall` is used to remove packages from our project.
+
+### 3. Update Packages
+
+Update means installing a newer compatible version of an already installed package.
+
+- Suppose you have an older version of Express installed in your project and you want to update it.
+
+```
+npm update express
+```
+
+When you run this command, NPM checks for a newer version allowed by the version range in **package.json** and updates the package if available.<br>
+It also updates **node_modules** and **package-lock.json**.
+
+**Remember**: `npm update` is used to update installed packages.
+
+**Difference between all three**
+
+| Command                 | Purpose                                        |
+| ----------------------- | ---------------------------------------------- |
+| `npm install express`   | Installs Express package.                      |
+| `npm uninstall express` | Removes Express package.                       |
+| `npm update express`    | Updates Express to a newer compatible version. |
+
+# 7. Global vs Local packages
+
+### 1. Local Packages
+
+Local packages are installed inside a specific project and can be used in that project.
+
+```
+npm install express
+```
+
+This command installs Express locally by default.
+
+**Where is it installed?**
+Inside the project's node_modules folder.
+
+### 2. Global Packages
+
+Global packages are installed on your computer, so their commands can be used from different project folders.
+
+```
+npm install -g nodemon
+```
+
+Here:
+
+- npm install = Install a package.
+- -g = Install globally.
+- nodemon = Package name.
+
+**Where is it installed?**
+global packages are stored in a common NPM folder on your computer.
+
+
+# 8. Dependencies and DevDependencies
