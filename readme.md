@@ -258,5 +258,46 @@ Here:
 **Where is it installed?**
 global packages are stored in a common NPM folder on your computer.
 
-
 # 8. Dependencies and DevDependencies
+
+### Dependencies
+
+Dependencies are packages (libraries) that our project needs to work properly.
+**Example**
+
+```
+npm install express
+```
+
+**package.json file**
+
+```json
+{
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
+```
+
+Dependencies are packages that our project needs to run.
+
+### DevDependencies
+
+DevDependencies are packages that we need during development, but are not required to run our application in production.
+**Example**
+
+```
+npm install nodemon --save-dev
+```
+
+**package.json file**
+
+```json
+{
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
+```
+
+DevDependencies are packages that help us while developing our project.
