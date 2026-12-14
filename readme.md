@@ -301,3 +301,110 @@ npm install nodemon --save-dev
 ```
 
 DevDependencies are packages that help us while developing our project.
+
+# 9. What are NPM Scripts?
+
+NPM Scripts are commands that we define inside the package.json file to perform different tasks in our Node.js project.
+
+- Instead of writing long commands again and again, we save them in **package.json** and run them using simple NPM commands.
+
+**EXAMPLE** Normally, you can run it using:
+
+```
+node index.js
+```
+
+But NPM allows us to save this command inside package.json so we can run it easily using an NPM command.
+
+**How to create an NPM Script?**
+
+in your **package.json** file You will see a **scripts** section.
+
+- add your this `node index.js` command into **scripts** section
+
+```json
+{
+  "scripts": {
+    "start": "node index.js"
+  }
+}
+```
+
+Here:
+
+- "scripts" → Section where we define commands.
+- "start" → Name of our script.
+- "node index.js" → Actual command that will execute.
+
+**How to run an NPM Script?**<br>
+Now instead of writing:
+
+```
+node index.js
+```
+
+You can simply write:
+
+```
+npm start
+```
+
+### Another Example: Dev Script
+
+- **start**, **test**, and **restart** are **special NPM script names** that can be executed without writing run.
+- But **dev**, **build**, and other custom script names normally require `run`.
+
+```json
+{
+  "scripts": {
+    "start": "node index.js", // special shortcuts in NPM
+    "dev": "nodemon index.js" // Custom scripts
+  }
+}
+```
+
+Now you can run:
+
+```
+npm run dev
+```
+
+# 10. npm start and npm run
+
+### npm start
+
+`npm start` is a command used to run the start script defined inside our **package.json** file.
+
+```json
+{
+  "scripts": {
+    "start": "node index.js"
+  }
+}
+```
+
+### npm run
+
+`npm run` is used to execute scripts that we define inside the scripts section of **package.json**.
+
+```json
+{
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "build": "vite build"
+  }
+}
+```
+
+**We can execute these scripts using:**
+
+```
+npm start
+npm run dev
+npm run build
+```
+
+# 11. What is NPX?
+
+NPX is a tool that comes with NPM. It allows us to execute Node.js packages without manually installing them globally.
