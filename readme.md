@@ -491,7 +491,7 @@ These symbols are used to control package version updates.
 
 ### 1. npm install
 
-Purpose: Installs all packages (dependencies) listed in your package.json file.
+Installs all packages (dependencies) listed in your package.json file.
 
 - If you accidentally delete your `node_modules` folder but still have all your package information in `package.json`, simply run the `npm install` command. NPM will reinstall all the required packages and recreate the `node_modules` folder.
 
@@ -505,6 +505,138 @@ Shows all installed packages in your project, including their dependencies.
 
 ```
 npm list
+```
+
+### 3. npm view express
+
+Shows information about the Express package available on the npm registry.
+
+```
+npm view express
+```
+
+### 4. rmdir ./node_modules
+
+Removes the node_modules directory from your project.
+
+```
+rmdir ./node_modules
+```
+
+Deleting the folder does not delete package.json or package-lock.json. You can reinstall the dependencies later by running npm install.
+
+### 5. npm list -a
+
+Shows the complete dependency tree, including nested dependencies.
+
+```
+npm list -a
+```
+
+### 6. npm view <package-name> <package.json property>
+
+Shows a specific property or information about a package.
+
+```
+npm view express version
+```
+
+```
+npm view express description
+```
+
+### 7. npm view <package-name> versions
+
+Shows all published versions of a package.
+
+```
+npm view express versions
+```
+
+## 8. npm install <package-name>@<version>
+
+Installs a specific version of a package.
+
+```
+npm install express@4.18.2
+```
+
+### 9. npm outdated
+
+Checks which installed packages have newer versions available.
+
+```
+npm outdated
+```
+
+### 10. npm remove <package-name>
+
+Removes an installed package from your project.
+
+```
+npm remove express
+```
+
+`npm remove` and `npm uninstall` both perform the same function.
+
+### 11. npx npm-check-updates
+
+Checks which packages have newer versions available, including versions outside your current version ranges.
+
+```
+npx npm-check-updates
+```
+
+If you find any package that needs to be updated, use this command. It will update all your project packages within the allowed version ranges.
+
+```
+ npx npm-check-updates -u
+```
+
+This command only updates `package.json`. To install or update the actual packages, run the following command afterward:
+
+```
+npm install
+```
+
+### 12. npm list express
+
+Checks whether Express is installed and shows its installed version.
+
+```
+npm list express
+```
+
+### 13. npm outdated -g
+
+Checks which globally installed packages have newer versions available.
+
+```
+npm outdated -g
+```
+
+### 14. npm update -g <package-name>
+
+Updates a globally installed package.
+
+```
+npm update -g nodemon
+```
+
+### 15. npm remove -g <package-name>
+
+Removes a globally installed package from your system.
+
+```
+npm remove -g nodemon
+```
+
+### 16. npm install --production
+
+Installs only production dependencies and skips development dependencies.
+
+```
+npm install --production
 ```
 
 | Command                      | Purpose                                                 |
