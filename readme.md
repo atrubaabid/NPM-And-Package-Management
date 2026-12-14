@@ -487,7 +487,48 @@ These symbols are used to control package version updates.
 - No symbol → Installs the exact version.
   These version ranges tell NPM which versions are acceptable during future installations or updates. The already installed package does not update automatically.
 
-# 13. Environment Variables
+# 13. Some Important NPM Commands
+
+### 1. npm install
+
+Purpose: Installs all packages (dependencies) listed in your package.json file.
+
+- If you accidentally delete your `node_modules` folder but still have all your package information in `package.json`, simply run the `npm install` command. NPM will reinstall all the required packages and recreate the `node_modules` folder.
+
+```
+npm install
+```
+
+### 2. npm list
+
+Shows all installed packages in your project, including their dependencies.
+
+```
+npm list
+```
+
+| Command                      | Purpose                                                 |
+| ---------------------------- | ------------------------------------------------------- |
+| `npm install`                | Installs project dependencies.                          |
+| `npm list`                   | Shows installed packages.                               |
+| `npm view express`           | Shows Express package information.                      |
+| `rmdir /s /q node_modules`   | Deletes the node_modules folder (Windows CMD).          |
+| `npm list -a`                | Shows the complete dependency tree.                     |
+| `npm view express version`   | Shows the latest Express version.                       |
+| `npm view express versions`  | Shows all published Express versions.                   |
+| `npm install express@4.18.2` | Installs a specific version.                            |
+| `npm outdated`               | Checks for outdated project packages.                   |
+| `npm remove express`         | Removes Express from the project.                       |
+| `npm update`                 | Updates project packages within allowed version ranges. |
+| `npx npm-check-updates`      | Checks for newer package versions.                      |
+| `npm list express`           | Shows the installed Express version.                    |
+| `npx npm-check-updates -u`   | Updates package versions in package.json.               |
+| `npm outdated -g`            | Checks for outdated global packages.                    |
+| `npm update -g nodemon`      | Updates a global package.                               |
+| `npm remove -g nodemon`      | Removes a global package.                               |
+| `npm install --production`   | Installs production dependencies only.                  |
+
+# 14. Environment Variables
 
 Environment Variables are variables that store sensitive or important information outside our source code.<br>
 **For example:**
@@ -538,7 +579,7 @@ console.log(process.env.USERNAME); //  Atruba
 | `dotenv`      | A package that loads variables from the `.env` file into Node.js. |
 | `process.env` | Used to access environment variables in Node.js.                  |
 
-# 14. .gitignore
+# 15 .gitignore
 
 **Important**: Add **.env** to **.gitignore**. This means Git will not upload the `.env` file to GitHub.
 
