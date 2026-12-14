@@ -486,3 +486,127 @@ These symbols are used to control package version updates.
 - `~` → Allows only Patch updates.
 - No symbol → Installs the exact version.
   These version ranges tell NPM which versions are acceptable during future installations or updates. The already installed package does not update automatically.
+
+# 13. Environment Variables
+
+# **Protecting API Keys, Passwords and Secrets**
+
+In Node.js, we use Environment Variables to protect sensitive information such as API keys, passwords, and secret keys.
+
+Let's understand with an example.
+
+### **1. What is the problem?**
+
+Suppose you are using an API that requires an API key.
+
+If you write your API key directly in your JavaScript file:
+
+```
+const API_KEY = "abc123secret";
+```
+
+Anyone who can access your source code may see your API key.
+
+This can create a security risk.
+
+### **2. How do we protect them?**
+
+We store sensitive information in a `.env` file instead of writing it directly in our JavaScript code.
+
+**.env file:**
+
+```
+API_KEY=abc123secret
+DB_PASSWORD=myPassword123
+SECRET_KEY=mySecretKey
+```
+
+**index.js file:**
+
+```
+require('dotenv').config();
+
+const apiKey = process.env.API_KEY;
+const dbPassword = process.env.DB_PASSWORD;
+const secretKey = process.env.SECRET_KEY;
+```
+
+Now we can access these values without writing them directly in our JavaScript code.
+
+### **3. Add&#x20;**`.env`**&#x20;to&#x20;**`.gitignore`
+
+```
+.env
+```
+
+This prevents Git from tracking the `.env` file, so it won't be included in future Git commits.
+
+**Important security points:**
+
+- Never share your API keys publicly.
+- Never upload your `.env` file to GitHub.
+- Never write passwords directly in your source code.
+- If a secret is accidentally exposed, generate a new one and replace the exposed secret.
+
+### **Remember**
+
+Environment Variables help us keep sensitive information separate from our source code and protect it from being exposed publicly.<br>
+**For example:**
+
+- Database password
+- API keys
+- Secret keys
+- Port number
+- Database URL
+
+Instead of writing these values directly in our JavaScript code, we store them in a .env file.
+
+### dotenv package
+
+For use Environment Variables in Node.js we need to install dotenv package.
+
+```
+npm install dotenv
+```
+
+after that you need to create .env file.
+
+### Create a .env file
+
+Create a .env file in your project's root folder. <br>
+
+**in .env file**
+
+```js
+PORT = 5000;
+PASSWORD = mySecret123;
+USERNAME = Atruba;
+```
+
+Access Environment Variables where you need, like this:
+
+```js
+require("dotenv").config();
+
+console.log(process.env.PORT); // 5000
+console.log(process.env.PASSWORD); //  mySecret123
+console.log(process.env.USERNAME); //  Atruba
+```
+
+| Code          | Meaning                                                           |
+| ------------- | ----------------------------------------------------------------- |
+| `.env`        | A file where we store environment variables.                      |
+| `dotenv`      | A package that loads variables from the `.env` file into Node.js. |
+| `process.env` | Used to access environment variables in Node.js.                  |
+
+# 14. .gitignore
+
+**Important**: Add **.env** to **.gitignore**. This means Git will not upload the `.env` file to GitHub.
+
+in **.gitignore**
+
+```
+.env
+```
+
+Environment variables are not automatically secret. You must add your `.env` file to `.gitignore` to prevent it from being uploaded to GitHub.
