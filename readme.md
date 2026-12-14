@@ -489,68 +489,7 @@ These symbols are used to control package version updates.
 
 # 13. Environment Variables
 
-# **Protecting API Keys, Passwords and Secrets**
-
-In Node.js, we use Environment Variables to protect sensitive information such as API keys, passwords, and secret keys.
-
-Let's understand with an example.
-
-### **1. What is the problem?**
-
-Suppose you are using an API that requires an API key.
-
-If you write your API key directly in your JavaScript file:
-
-```
-const API_KEY = "abc123secret";
-```
-
-Anyone who can access your source code may see your API key.
-
-This can create a security risk.
-
-### **2. How do we protect them?**
-
-We store sensitive information in a `.env` file instead of writing it directly in our JavaScript code.
-
-**.env file:**
-
-```
-API_KEY=abc123secret
-DB_PASSWORD=myPassword123
-SECRET_KEY=mySecretKey
-```
-
-**index.js file:**
-
-```
-require('dotenv').config();
-
-const apiKey = process.env.API_KEY;
-const dbPassword = process.env.DB_PASSWORD;
-const secretKey = process.env.SECRET_KEY;
-```
-
-Now we can access these values without writing them directly in our JavaScript code.
-
-### **3. Add&#x20;**`.env`**&#x20;to&#x20;**`.gitignore`
-
-```
-.env
-```
-
-This prevents Git from tracking the `.env` file, so it won't be included in future Git commits.
-
-**Important security points:**
-
-- Never share your API keys publicly.
-- Never upload your `.env` file to GitHub.
-- Never write passwords directly in your source code.
-- If a secret is accidentally exposed, generate a new one and replace the exposed secret.
-
-### **Remember**
-
-Environment Variables help us keep sensitive information separate from our source code and protect it from being exposed publicly.<br>
+Environment Variables are variables that store sensitive or important information outside our source code.<br>
 **For example:**
 
 - Database password
