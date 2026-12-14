@@ -1,0 +1,16 @@
+{
+  "name": "npm-and-package-management",
+  "version": "1.0.0",
+  "description": "NPM is a tool that helps us install and manage packages (libraries) in our Node.js projects.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
